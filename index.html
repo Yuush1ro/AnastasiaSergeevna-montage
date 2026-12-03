@@ -145,6 +145,11 @@
   .card[hidden] { display: none; }
   .thumb { position: relative; border-radius: var(--r-thumb); overflow: hidden; aspect-ratio: 9/16; background: var(--panel); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+  button.thumb, button.yt-thumb { display: block; width: 100%; padding: 0; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+  .thumb video, .yt-thumb iframe { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; border: 0; }
+  .thumb.is-playing, .yt-thumb.is-playing { background: #000; }
+  a.who { text-decoration: none; }
+  a.who:hover { color: var(--ink); }
   .card:hover .thumb img { transform: scale(1.04); }
   .views { position: absolute; top: 12px; left: 12px; background: rgba(18,23,34,.78); color: #fff; padding: 5px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
   .views.top { background: var(--accent); }
@@ -203,25 +208,6 @@
   .contact p { color: var(--on-dark-muted); font-size: 17px; margin: 0 0 24px; }
   .contact .btns { flex-direction: column; align-items: stretch; }
   .contact .btn { justify-content: space-between; height: 56px; padding: 0 24px; font-size: 16px; }
-
-  /* Плеер во всплывающем окне */
-  .player { padding: 0; border: 0; background: transparent; color: #fff; max-width: none; max-height: none; overflow: visible; }
-  .player::backdrop { background: rgba(10,12,18,.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .player[open] { animation: pop .35s cubic-bezier(.2,.7,.2,1); }
-  .player[open]::backdrop { animation: fade .35s ease; }
-  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
-  @keyframes fade { from { opacity: 0; } }
-  .player-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .player-ext { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: rgba(255,255,255,.12); color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
-  .player-ext:hover { background: rgba(255,255,255,.2); }
-  .player-ext svg, .player-close svg { width: 16px; height: 16px; }
-  .player-close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
-  .player-close:hover { background: var(--accent); color: #fff; }
-  .player iframe { display: block; border: 0; border-radius: 16px; background: #fff; }
-  .player.is-yt iframe { background: #000; }
-  .player :focus-visible { outline-color: #fff; }
-  html:has(.player[open]) { overflow: hidden; }
-  .play.ext svg { margin-left: 0; }
 
   footer { padding: 48px 0 40px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
@@ -371,7 +357,7 @@
         <div>
           <p class="label">Портфолио</p>
           <h2 id="work-title">Избранные работы</h2>
-          <p class="sub">Ролики с самыми высокими просмотрами. Нажмите на обложку, и ролик откроется прямо здесь.</p>
+          <p class="sub">Ролики с самыми высокими просмотрами. Нажмите на обложку, и ролик запустится прямо в карточке.</p>
         </div>
         <div class="filters" role="group" aria-label="Фильтр по проектам">
           <button type="button" aria-pressed="true" data-f="all">Все</button>
@@ -382,31 +368,31 @@
       </div>
 
       <div class="grid">
-        <a class="card" data-c="travel" href="https://www.instagram.com/reel/C0_VxWeyk0O/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/trvl-maldives-1.jpg" alt="" loading="lazy"><span class="views top">1,9 млн</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+        <div class="card" data-c="travel">
+          <button type="button" class="thumb" data-video="video/trvl-maldives-1.mp4" aria-label="Смотреть ролик «Вы никогда не побываете на Мальдивах»"><img src="img/trvl-maldives-1.jpg" alt="" loading="lazy"><span class="views top">1,9 млн</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Вы никогда не побываете на Мальдивах</p><small>Тревел</small></div>
-          <span class="who">@trvl_matveeva</span>
-        </a>
-        <a class="card" data-c="anime" href="https://www.instagram.com/reel/DXJpoAdiZxS/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/lg-akatsuki.jpg" alt="" loading="lazy"><span class="views top">1,4 млн</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+          <a class="who" href="https://www.instagram.com/reel/C0_VxWeyk0O/" target="_blank" rel="noopener">@trvl_matveeva <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card" data-c="anime">
+          <button type="button" class="thumb" data-video="video/lg-akatsuki.mp4" aria-label="Смотреть ролик «Рейтинг музыкальных тем Акацуки»"><img src="img/lg-akatsuki.jpg" alt="" loading="lazy"><span class="views top">1,4 млн</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Рейтинг музыкальных тем Акацуки</p><small>Мой блог</small></div>
-          <span class="who">@lonely_gravity</span>
-        </a>
-        <a class="card" data-c="anime" href="https://www.instagram.com/reel/DY1erY0NVoF/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/lg-oscar.jpg" alt="" loading="lazy"><span class="views">693 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+          <a class="who" href="https://www.instagram.com/reel/DXJpoAdiZxS/" target="_blank" rel="noopener">@lonely_gravity <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card" data-c="anime">
+          <button type="button" class="thumb" data-video="video/lg-oscar.mp4" aria-label="Смотреть ролик «Итоги аниме-оскара 2026»"><img src="img/lg-oscar.jpg" alt="" loading="lazy"><span class="views">693 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Итоги аниме-оскара 2026</p><small>Мой блог</small></div>
-          <span class="who">@lonely_gravity</span>
-        </a>
-        <a class="card" data-c="travel" href="https://www.instagram.com/reel/Cx5t3exMsWP/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/trvl-maldives-2.jpg" alt="" loading="lazy"><span class="views">617 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+          <a class="who" href="https://www.instagram.com/reel/DY1erY0NVoF/" target="_blank" rel="noopener">@lonely_gravity <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card" data-c="travel">
+          <button type="button" class="thumb" data-video="video/trvl-maldives-2.mp4" aria-label="Смотреть ролик «Сколько стоит отпуск на Мальдивах»"><img src="img/trvl-maldives-2.jpg" alt="" loading="lazy"><span class="views">617 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Сколько стоит отпуск на Мальдивах</p><small>Тревел</small></div>
-          <span class="who">@trvl_matveeva</span>
-        </a>
-        <a class="card" data-c="anime" href="https://www.instagram.com/reel/Dbh4ATONjXK/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/lg-konoha.jpg" alt="" loading="lazy"><span class="views">566 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+          <a class="who" href="https://www.instagram.com/reel/Cx5t3exMsWP/" target="_blank" rel="noopener">@trvl_matveeva <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card" data-c="anime">
+          <button type="button" class="thumb" data-video="video/lg-konoha.mp4" aria-label="Смотреть ролик «Когда закрыла ипотеку в Конохе»"><img src="img/lg-konoha.jpg" alt="" loading="lazy"><span class="views">566 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Когда закрыла ипотеку в Конохе</p><small>Мой блог</small></div>
-          <span class="who">@lonely_gravity</span>
-        </a>
+          <a class="who" href="https://www.instagram.com/reel/Dbh4ATONjXK/" target="_blank" rel="noopener">@lonely_gravity <span aria-hidden="true">↗</span></a>
+        </div>
         <a class="card" data-c="travel" href="https://www.instagram.com/trvl_matveeva/" target="_blank" rel="noopener">
           <div class="thumb"><img src="img/trvl-cheap.jpg" alt="" loading="lazy"><span class="views">302 тыс.</span><span class="play ext" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11 11 5M6 5h5v5"/></svg></span></div>
           <div class="card-meta"><p>Самая дешёвая страна</p><small>Тревел</small></div>
@@ -428,27 +414,27 @@
           <span class="who">@trvl_matveeva</span>
         </a>
         <a class="card" data-c="tattoo" href="https://www.instagram.com/reel/DgDQ8IMBVXW/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/tattoo-japan.jpg" alt="" loading="lazy"><span class="views">130 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+          <div class="thumb"><img src="img/tattoo-japan.jpg" alt="" loading="lazy"><span class="views">130 тыс.</span><span class="play ext" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11 11 5M6 5h5v5"/></svg></span></div>
           <div class="card-meta"><p>История Японии такая типа</p><small>Тату</small></div>
           <span class="who">@kuda_tattoo_studio</span>
         </a>
-        <a class="card" data-c="tattoo" href="https://www.instagram.com/reel/DgRWv7_Bpzd/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/tattoo-clothes.jpg" alt="" loading="lazy"><span class="views">74,6 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+        <div class="card" data-c="tattoo">
+          <button type="button" class="thumb" data-video="video/tattoo-clothes.mp4" aria-label="Смотреть ролик «Девушки: вот бы много одежды…»"><img src="img/tattoo-clothes.jpg" alt="" loading="lazy"><span class="views">74,6 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Девушки: вот бы много одежды…</p><small>Тату</small></div>
-          <span class="who">@kuda_tattoo_studio</span>
-        </a>
-        <a class="card" data-c="tattoo" href="https://www.instagram.com/reel/DgNMLT0BFsn/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/tattoo-top5.jpg" alt="" loading="lazy"><span class="views">46,8 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></div>
+          <a class="who" href="https://www.instagram.com/reel/DgRWv7_Bpzd/" target="_blank" rel="noopener">@kuda_tattoo_studio <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card" data-c="tattoo">
+          <button type="button" class="thumb" data-video="video/tattoo-top5.mp4" aria-label="Смотреть ролик «Топ-5 мест для татуировок»"><img src="img/tattoo-top5.jpg" alt="" loading="lazy"><span class="views">46,8 тыс.</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span></button>
           <div class="card-meta"><p>Топ-5 мест для татуировок</p><small>Тату</small></div>
-          <span class="who">@kuda_tattoo_studio</span>
-        </a>
+          <a class="who" href="https://www.instagram.com/reel/DgNMLT0BFsn/" target="_blank" rel="noopener">@kuda_tattoo_studio <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
       <div class="yt">
-        <a class="yt-thumb" href="https://youtu.be/P0n5w1mOx9w" target="_blank" rel="noopener" aria-label="Смотреть на YouTube: «Внедри хотя бы 3 — заберёшь себе уважение»">
-          <img src="https://i.ytimg.com/vi/P0n5w1mOx9w/hqdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/bespaly-video.jpg'">
+        <button type="button" class="yt-thumb" data-yt="P0n5w1mOx9w" aria-label="Смотреть ролик «Внедри хотя бы 3 — заберёшь себе уважение»">
+          <img src="https://i.ytimg.com/vi/P0n5w1mOx9w/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/bespaly-video.jpg'">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
-        </a>
+        </button>
         <div>
           <p class="label">YouTube · канал «Беспалый»</p>
           <h3>«Внедри хотя бы 3 — заберёшь себе уважение»</h3>
@@ -459,7 +445,7 @@
             <span>2 длинных видео в неделю</span>
           </div>
           <div class="btns">
-            <a class="btn dark" href="https://youtu.be/P0n5w1mOx9w" target="_blank" rel="noopener">Смотреть ролик <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a class="btn dark" href="https://youtu.be/P0n5w1mOx9w" target="_blank" rel="noopener" data-play-yt>Смотреть ролик <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
             <a class="btn ghost" href="https://www.youtube.com/@lehabespal" target="_blank" rel="noopener">Канал</a>
           </div>
         </div>
@@ -534,14 +520,6 @@
   </div>
 </main>
 
-<dialog class="player" id="player" aria-label="Просмотр видео">
-  <div class="player-bar">
-    <a class="player-ext" id="player-ext" href="#" target="_blank" rel="noopener"><span>Открыть в Instagram</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-    <button type="button" class="player-close" id="player-close" aria-label="Закрыть видео" autofocus><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  </div>
-  <div id="player-frame"></div>
-</dialog>
-
 <footer>
   <div class="wrap">
     <span>© 2026 Анастасия Осипкина · видеомонтажёр</span>
@@ -555,6 +533,7 @@
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll('.thumb video').forEach(function (v) { v.pause(); });
       var f = b.dataset.f;
       document.querySelectorAll('.card').forEach(function (c) {
         c.hidden = f !== 'all' && c.dataset.c !== f;
@@ -609,52 +588,61 @@
     });
   }
 
-  // Видео открываются во всплывающем окне прямо на сайте
-  var dlg = document.getElementById('player');
-  var frame = document.getElementById('player-frame');
-  var extLink = document.getElementById('player-ext');
-  function openVideo(kind, id, url) {
-    var w, h, src;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    if (kind === 'yt') {
-      w = Math.min(1100, vw * 0.92, (vh * 0.86 - 56) * 16 / 9);
-      h = w * 9 / 16;
-      src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-      extLink.firstChild.textContent = 'Открыть на YouTube';
-    } else {
-      w = Math.min(400, vw * 0.92);
-      h = Math.min(Math.round(w * 1.25 + 230), vh * 0.86 - 56);
-      src = 'https://www.instagram.com/reel/' + id + '/embed/';
-      extLink.firstChild.textContent = 'Открыть в Instagram';
-    }
-    var f = document.createElement('iframe');
-    f.src = src;
-    f.width = Math.round(w);
-    f.height = Math.round(h);
-    f.title = 'Видео';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true;
-    frame.innerHTML = '';
-    frame.appendChild(f);
-    extLink.href = url;
-    dlg.classList.toggle('is-yt', kind === 'yt');
-    dlg.showModal();
+  // Ролики играют прямо в карточке
+  function stopOthers(except) {
+    document.querySelectorAll('.thumb video').forEach(function (v) { if (v !== except) v.pause(); });
   }
-  if (dlg && dlg.showModal) {
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href]');
-      if (!a || dlg.contains(a)) return;
-      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      var m = a.href.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);
-      var y = a.href.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/);
-      if (!m && !y) return;
-      e.preventDefault();
-      openVideo(y ? 'yt' : 'ig', (y || m)[1], a.href);
+  document.querySelectorAll('button.thumb[data-video]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.createElement('div');
+      box.className = 'thumb is-playing';
+      var v = document.createElement('video');
+      v.src = btn.dataset.video;
+      v.poster = btn.querySelector('img').src;
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.preload = 'auto';
+      v.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Смотреть ролик ', ''));
+      v.addEventListener('play', function () { stopOthers(v); });
+      box.appendChild(v);
+      btn.replaceWith(box);
+      v.focus();
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting && !v.paused) v.pause();
+        }, { threshold: 0.25 }).observe(box);
+      }
     });
-    document.getElementById('player-close').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function () { frame.innerHTML = ''; });
+  });
+
+  // YouTube тоже играет на месте обложки
+  function playYT() {
+    var btn = document.querySelector('button.yt-thumb[data-yt]');
+    if (!btn) return false;
+    stopOthers(null);
+    var box = document.createElement('div');
+    box.className = 'yt-thumb is-playing';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    f.title = btn.getAttribute('aria-label').replace('Смотреть ролик ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    box.appendChild(f);
+    btn.replaceWith(box);
+    f.focus();
+    return true;
   }
+  var ytBtn = document.querySelector('button.yt-thumb[data-yt]');
+  if (ytBtn) ytBtn.addEventListener('click', playYT);
+  var ytLink = document.querySelector('[data-play-yt]');
+  if (ytLink) ytLink.addEventListener('click', function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var thumb = document.querySelector('.yt-thumb');
+    if (playYT() || thumb) { e.preventDefault(); thumb = document.querySelector('.yt-thumb'); thumb.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
+  });
 
   // Плавное появление блоков
   var sel = '.wordmark, .hero, .why > div, .big > div, .kpis li, .head, .card, .yt, .svc, .block > .label, .block > h2, .block > .sub, .services-bg .label, .services-bg h2, .services-bg .sub, .row, .tools, .about > *, .contact';
