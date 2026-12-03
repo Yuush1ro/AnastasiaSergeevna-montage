@@ -9,6 +9,7 @@
 <meta property="og:description" content="Reels, Shorts и YouTube. Ролики до 1,9 млн просмотров.">
 <meta property="og:image" content="https://yuush1ro.github.io/AnastasiaSergeevna-montage/img/photo-main.jpg">
 <meta name="theme-color" content="#f3f4f7">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
@@ -45,6 +46,17 @@
   img { display: block; max-width: 100%; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #fff; }
+  /* Плавное появление при прокрутке (только с JS и без «уменьшить движение») */
+  .js :is(.wordmark, .hero, .why > div, .big > div, .kpis li, .head, .card, .yt, .svc, .block > .label, .block > h2, .block > .sub, .services-bg .label, .services-bg h2, .services-bg .sub, .row, .tools, .about > *, .contact) {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .in { opacity: 1 !important; transform: none !important; }
+  [data-count] { font-variant-numeric: tabular-nums; display: inline-block; }
+  @media (prefers-reduced-motion: reduce) {
+    .js :is(.wordmark, .hero, .why > div, .big > div, .kpis li, .head, .card, .yt, .svc, .block > .label, .block > h2, .block > .sub, .services-bg .label, .services-bg h2, .services-bg .sub, .row, .tools, .about > *, .contact) { opacity: 1; transform: none; }
+  }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
   section, [id] { scroll-margin-top: 84px; }
   .skip { position: absolute; left: -9999px; }
@@ -119,7 +131,7 @@
   .kpis li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
   .kpis li:last-child { border-bottom: 1px solid var(--line); }
   .kpis b { font-size: 26px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
-  .kpis span { color: var(--muted); font-size: 15px; }
+  .kpis li > span { color: var(--muted); font-size: 15px; }
 
   .block { padding-top: var(--section); }
 
@@ -291,9 +303,9 @@
         <img src="img/photo-main.jpg" alt="Анастасия Осипкина">
       </div>
       <ul class="facts">
-        <li><b>3,5+ года</b> в монтаже</li>
-        <li>до <b>1,9 млн</b> просмотров</li>
-        <li><b>6 Shorts</b> в день</li>
+        <li><b><span data-count>3,5</span>+ года</b> в монтаже</li>
+        <li>до <b><span data-count>1,9</span> млн</b> просмотров</li>
+        <li><b><span data-count>6</span> Shorts</b> в день</li>
         <li>Ульяновск · <b>удалённо</b></li>
       </ul>
     </section>
@@ -324,14 +336,14 @@
     <section class="big" aria-labelledby="big-title">
       <div>
         <p class="label" id="big-title">Лучший результат</p>
-        <p class="big-num">1,9<small>млн</small></p>
+        <p class="big-num"><span data-count>1,9</span><small>млн</small></p>
         <p class="big-cap">просмотров у Reels, который я написала и смонтировала для тревел-блога <a href="https://www.instagram.com/reel/C0_VxWeyk0O/" target="_blank" rel="noopener">@trvl_matveeva</a>.</p>
       </div>
       <ul class="kpis">
-        <li><b>2,3 млн</b><span>просмотров за месяц в моём блоге @lonely_gravity</span></li>
-        <li><b>705 тыс.</b><span>подписчиков у YouTube-канала клиента</span></li>
-        <li><b>~30</b><span>роликов в месяц для тревел-блога</span></li>
-        <li><b>6 в день</b><span>коротких роликов в рабочем темпе</span></li>
+        <li><b><span data-count>2,3</span> млн</b><span>просмотров за месяц в моём блоге @lonely_gravity</span></li>
+        <li><b><span data-count>705</span> тыс.</b><span>подписчиков у YouTube-канала клиента</span></li>
+        <li><b>~<span data-count>30</span></b><span>роликов в месяц для тревел-блога</span></li>
+        <li><b><span data-count>6</span> в день</b><span>коротких роликов в рабочем темпе</span></li>
       </ul>
     </section>
 
@@ -532,6 +544,61 @@
     }, { rootMargin: '-60px 0px 0px 0px' }).observe(mark);
   } else {
     nav.classList.remove('at-top');
+  }
+
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = 'IntersectionObserver' in window;
+
+  // Счётчики: от 0 до значения, которое записано в разметке
+  function fmt(n, dec) { return n.toFixed(dec).replace('.', ','); }
+  function countUp(el) {
+    var to = el._to, dec = el._dec, t0 = null, dur = 1800;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(to * e, dec);
+      if (k < 1) requestAnimationFrame(step); else el.textContent = el._final;
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if (!calm && io) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        setTimeout(function () { countUp(en.target); }, 250);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) {
+      var txt = el.textContent.trim();
+      el._final = txt;
+      el._dec = (txt.split(',')[1] || '').length;
+      el._to = parseFloat(txt.replace(',', '.'));
+      el.style.minWidth = (txt.replace(/\D/g, '').length + (el._dec ? 0.3 : 0)) + 'ch';
+      el.textContent = fmt(0, el._dec);
+      cio.observe(el);
+    });
+  }
+
+  // Плавное появление блоков
+  var sel = '.wordmark, .hero, .why > div, .big > div, .kpis li, .head, .card, .yt, .svc, .block > .label, .block > h2, .block > .sub, .services-bg .label, .services-bg h2, .services-bg .sub, .row, .tools, .about > *, .contact';
+  var items = document.querySelectorAll(sel);
+  if (calm || !io) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var rio = new IntersectionObserver(function (entries) {
+      var shown = entries.filter(function (en) { return en.isIntersecting; });
+      shown.forEach(function (en, i) {
+        var el = en.target;
+        el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms');
+        el.classList.add('in');
+        rio.unobserve(el);
+        setTimeout(function () { el.style.removeProperty('--d'); }, 1600);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { rio.observe(el); });
   }
 </script>
 </body>
