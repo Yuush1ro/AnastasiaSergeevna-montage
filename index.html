@@ -35,13 +35,27 @@
     --section: 128px;
     --font: "Onest", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
   }
+  /* Смена цвета фона по блокам: токены регистрируются как цвета, чтобы плавно перетекать */
+  @property --page-bg { syntax: '<color>'; inherits: true; initial-value: #f3f4f7; }
+  @property --ink { syntax: '<color>'; inherits: true; initial-value: #121722; }
+  @property --muted { syntax: '<color>'; inherits: true; initial-value: #596070; }
+  @property --line { syntax: '<color>'; inherits: true; initial-value: #dcdfe6; }
+  @property --panel { syntax: '<color>'; inherits: true; initial-value: #e7e9ee; }
+  @property --surface { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+  :root { --page-bg: #f3f4f7; --night: #121722; }
+  body { transition: --page-bg .7s cubic-bezier(.3,.7,.2,1), --ink .7s ease, --muted .7s ease, --line .7s ease, --panel .7s ease, --surface .7s ease, background-color .7s cubic-bezier(.3,.7,.2,1), color .7s ease; }
+  body[data-scene="blush"] { --page-bg: #fde6ee; --line: #f1c9d6; }
+  body[data-scene="sky"]   { --page-bg: #e4eaf3; --line: #cdd5e2; }
+  body[data-scene="lilac"] { --page-bg: #ece6f7; --line: #d6cdea; }
+  body[data-scene="white"] { --page-bg: #ffffff; }
+  body[data-scene="night"] { --page-bg: #121722; --ink: #f3f4f7; --muted: #a3a8b8; --line: #2a3142; --panel: #222a3a; --surface: #1a2030; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background-color: var(--page-bg); color: var(--ink); font: 400 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -60,7 +74,7 @@
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
   section, [id] { scroll-margin-top: 84px; }
   .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 12px; z-index: 50; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--r-pill); }
+  .skip:focus { left: 16px; top: 12px; z-index: 50; background: var(--night); color: #fff; padding: 10px 16px; border-radius: var(--r-pill); }
 
   .label { font-size: 12px; line-height: 1.3; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
   h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.05; font-weight: 500; letter-spacing: -.025em; margin: 0 0 16px; }
@@ -75,7 +89,7 @@
   .btn:hover svg { transform: translateX(3px); }
   .btn.primary { background: var(--accent); color: #fff; }
   .btn.primary:hover { background: var(--accent-ink); }
-  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.dark { background: var(--night); color: #fff; }
   .btn.dark:hover { background: #2a3142; }
   .btn.ghost { border-color: var(--line); background: var(--surface); }
   .btn.ghost:hover { border-color: var(--ink); }
@@ -84,17 +98,17 @@
   .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* Навигация */
-  .nav { position: sticky; top: 0; z-index: 20; padding: 12px 0; background: rgba(243,244,247,.88); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
+  .nav { position: sticky; top: 0; z-index: 20; padding: 12px 0; background: color-mix(in srgb, var(--page-bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
   .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
   .pills { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .pills a { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; background: var(--panel); color: var(--ink); transition: background .15s, color .15s; }
-  .pills a:hover { background: var(--ink); color: #fff; }
+  .pills a:hover { background: var(--night); color: #fff; }
   .mini-logo { font-weight: 900; font-size: 18px; letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; transition: opacity .2s, transform .2s, visibility .2s; }
   .mini-logo span, .wordmark span { color: var(--accent); }
   .nav.at-top .mini-logo { opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none; }
   .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
   .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); color: var(--ink); transition: background .15s, color .15s; }
-  .icon-btn:hover { background: var(--ink); color: #fff; }
+  .icon-btn:hover { background: var(--night); color: #fff; }
   .icon-btn svg { width: 18px; height: 18px; }
   .nav .btn { height: 44px; padding: 0 18px; font-size: 14px; }
 
@@ -139,7 +153,7 @@
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters button { height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 15px/1 var(--font); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
   .filters button:hover { border-color: var(--ink); }
-  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .filters button[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: #fff; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
   .card { text-decoration: none; display: flex; flex-direction: column; }
   .card[hidden] { display: none; }
@@ -153,7 +167,7 @@
   .card:hover .thumb img { transform: scale(1.04); }
   .views { position: absolute; top: 12px; left: 12px; background: rgba(18,23,34,.78); color: #fff; padding: 5px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
   .views.top { background: var(--accent); }
-  .play { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; transition: transform .15s, background .15s, color .15s; }
+  .play { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--night); display: grid; place-items: center; transition: transform .15s, background .15s, color .15s; }
   .play svg { width: 16px; height: 16px; margin-left: 2px; }
   .card:hover .play { background: var(--accent); color: #fff; transform: scale(1.06); }
   .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
@@ -175,13 +189,13 @@
   .tags span { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: var(--r-pill); background: var(--panel); font-size: 13px; font-weight: 500; }
 
   /* Услуги */
-  .services-bg { background: var(--tint); margin-top: var(--section); padding: 96px 0; }
+  .services-bg { margin-top: var(--section); padding: 96px 0; }
   .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
-  .svc { padding: 32px 0; border-top: 1px solid #f3c6d5; }
+  .svc { padding: 32px 0; border-top: 1px solid var(--line); }
   .svc-top { display: flex; justify-content: space-between; align-items: flex-start; }
   .svc-top .num { font-size: 13px; font-weight: 600; color: var(--accent-ink); letter-spacing: .08em; }
   .svc .ico { background: #fff; }
-  .svc p { margin: 0; color: #4c5262; font-size: 15px; }
+  .svc p { margin: 0; color: var(--muted); font-size: 15px; }
 
   /* Опыт */
   .rows { border-top: 1px solid var(--line); }
@@ -197,11 +211,11 @@
   /* Обо мне */
   .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
   .about img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--r-big); }
-  .about p { font-size: 19px; line-height: 1.6; color: #343a48; margin: 0 0 16px; max-width: 60ch; }
+  .about p { font-size: 19px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 82%, var(--page-bg)); margin: 0 0 16px; max-width: 60ch; }
   .about p.label { font-size: 12px; color: var(--muted); }
 
   /* Контакты */
-  .contact { margin-top: var(--section); background: var(--ink); color: #fff; border-radius: var(--r-big); padding: 80px 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
+  .contact { margin-top: var(--section); background: var(--night); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); border-radius: var(--r-big); padding: 80px 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
   .contact h2 { font-size: clamp(40px, 5.4vw, 80px); font-weight: 400; letter-spacing: -.035em; line-height: 1; margin: 0; }
   .contact h2 em { font-style: normal; color: #ff8fb1; }
   .contact .label { color: var(--on-dark-muted); }
@@ -215,10 +229,10 @@
   .copy-row { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 6px 0 20px; border: 1px solid rgba(255,255,255,.28); border-radius: var(--r-pill); }
   .copy-row:focus-within { border-color: #fff; }
   .copy-row input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: transparent; color: #fff; font: 500 16px/1 var(--font); outline: none; }
-  .copy-btn { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: #fff; color: var(--ink); font: 500 14px/1 var(--font); cursor: pointer; transition: background .15s, color .15s; }
+  .copy-btn { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: #fff; color: var(--night); font: 500 14px/1 var(--font); cursor: pointer; transition: background .15s, color .15s; }
   .copy-btn svg { width: 16px; height: 16px; }
   .copy-btn:hover { background: var(--accent); color: #fff; }
-  .copy-btn.done { background: #48e28e; color: var(--ink); }
+  .copy-btn.done { background: #48e28e; color: var(--night); }
   .copy-status { display: block; min-height: 20px; margin-top: 8px; font-size: 14px; color: var(--on-dark-muted); }
 
   footer { padding: 48px 0 40px; }
@@ -307,7 +321,7 @@
 </header>
 
 <main id="main">
-  <div class="wrap" id="top">
+  <div class="wrap" id="top" data-scene="base">
     <p class="wordmark" id="wordmark">Осипкина <span>монтаж</span></p>
 
     <section class="hero on-dark" aria-labelledby="hero-title">
@@ -354,7 +368,7 @@
       </div>
     </div>
 
-    <section class="big" aria-labelledby="big-title">
+    <section class="big" aria-labelledby="big-title" data-scene="blush">
       <div>
         <p class="label" id="big-title">Лучший результат</p>
         <p class="big-num"><span data-count>1,9</span><small>млн</small></p>
@@ -368,7 +382,7 @@
       </ul>
     </section>
 
-    <section class="block" id="work" aria-labelledby="work-title">
+    <section class="block" id="work" aria-labelledby="work-title" data-scene="sky">
       <div class="head">
         <div>
           <p class="label">Портфолио</p>
@@ -444,7 +458,7 @@
     </section>
   </div>
 
-  <section class="services-bg" id="services" aria-labelledby="services-title">
+  <section class="services-bg" id="services" aria-labelledby="services-title" data-scene="lilac">
     <div class="wrap">
       <p class="label">Услуги</p>
       <h2 id="services-title">Что я делаю</h2>
@@ -461,7 +475,7 @@
   </section>
 
   <div class="wrap">
-    <section class="block" id="experience" aria-labelledby="exp-title">
+    <section class="block" id="experience" aria-labelledby="exp-title" data-scene="white">
       <p class="label">Опыт</p>
       <h2 id="exp-title">Больше 3,5 лет в монтаже</h2>
       <p class="sub">Монтирую для блогеров и бизнеса.</p>
@@ -484,7 +498,7 @@
       </div>
     </section>
 
-    <section class="block about" id="about" aria-labelledby="about-title">
+    <section class="block about" id="about" aria-labelledby="about-title" data-scene="base">
       <img src="img/photo-alt.jpg" alt="Анастасия Осипкина" loading="lazy">
       <div>
         <p class="label">Обо мне</p>
@@ -494,7 +508,7 @@
       </div>
     </section>
 
-    <section class="contact on-dark" id="contact" aria-labelledby="contact-title">
+    <section class="contact on-dark" id="contact" aria-labelledby="contact-title" data-scene="night">
       <div>
         <p class="label">Контакты</p>
         <h2 id="contact-title">Давайте сделаем ваш <em>следующий ролик</em></h2>
@@ -641,6 +655,21 @@
     var thumb = document.querySelector('.yt-thumb');
     if (playYT() || thumb) { e.preventDefault(); thumb = document.querySelector('.yt-thumb'); thumb.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
   });
+
+  // Цвет страницы меняется вместе с блоком, который сейчас посередине экрана
+  var scenes = document.querySelectorAll('[data-scene]');
+  var sceneTick = false;
+  function pickScene() {
+    sceneTick = false;
+    var mid = window.innerHeight * 0.5, cur = 'base';
+    scenes.forEach(function (el) { if (el.getBoundingClientRect().top <= mid) cur = el.dataset.scene; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = scenes[scenes.length - 1].dataset.scene;
+    if (document.body.dataset.scene !== cur) document.body.dataset.scene = cur;
+  }
+  function onScroll() { if (!sceneTick) { sceneTick = true; requestAnimationFrame(pickScene); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  pickScene();
 
   // Копирование почты
   document.querySelectorAll('.copy-btn').forEach(function (b) {
